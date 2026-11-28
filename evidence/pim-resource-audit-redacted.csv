@@ -1,0 +1,8 @@
+Time (UTC),Requestor,Action,Resource Name,Primary Target,Subject,Subject Type,Status,Ticket Number,Ticket System,Reason,CorrelationId,Original Requestor,Scoped Resource Name
+2026-11-28 18:17:43Z,jordan.lee@lakeviewhealth.example,ActivateRole,rg-lakeview-dev,Contributor,Jordan Lee,User,Failed,,,Deploy test app for ticket CHG-1042,<redacted-id>,,
+2026-11-28 18:17:42Z,jordan.lee@lakeviewhealth.example,CreateRequestRoleActivation,rg-lakeview-dev,Contributor,Jordan Lee,User,Succeeded,,,Deploy test app for ticket CHG-1042,<redacted-id>,,
+2026-11-28 18:16:10Z,jordan.lee@lakeviewhealth.example,ActivateRole,rg-lakeview-dev,Contributor,Jordan Lee,User,Succeeded,,,Deploy test app for ticket CHG-1042,<redacted-id>,,
+2026-11-28 18:16:01Z,jordan.lee@lakeviewhealth.example,CreateRequestRoleActivation,rg-lakeview-dev,Contributor,Jordan Lee,User,Succeeded,,,Deploy test app for ticket CHG-1042,<redacted-id>,,
+2026-11-28 18:08:39Z,Jason Roland,UpdatePolicy,rg-lakeview-dev,Contributor,,,Succeeded,,,Setting changes in this session: Maximum activation duration updated to 01:00:00. CustomExtension_PreApproval_EndUser_Assignment added:  (). CustomExtension_PostApproval_EndUser_Assignment added:  (). MFA on activation requirement enabled. MFA on active assignment requirement enabled. ,<redacted-id>,,
+2026-11-28 18:03:27Z,Jason Roland,AssignEligibleRole,rg-lakeview-dev,Contributor,Jordan Lee,User,Succeeded,,,,<redacted-id>,,
+2026-11-28 18:03:26Z,Jason Roland,CreateRequestEligibleRole,rg-lakeview-dev,Contributor,Jordan Lee,User,Succeeded,,,,<redacted-id>,,

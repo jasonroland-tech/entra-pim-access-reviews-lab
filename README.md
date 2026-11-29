@@ -53,6 +53,26 @@ flowchart LR
 
 ---
 
+## Prerequisites
+
+| Need | Details |
+| --- | --- |
+| License | **Microsoft Entra ID P2** for every user who activates a role (Jordan) and for reviewers. The 30 day trial works; assign licenses in the Microsoft 365 admin center |
+| Role | Owner or User Access Administrator on the subscription, and Privileged Role Administrator |
+| Resource groups | `rg-lakeview-dev` and `rg-lakeview-prod` from [Lab 8](https://github.com/jasonroland-tech/azure-rbac-policy-lab) |
+| Group | `Lakeview-Developers`, with Jordan and at least one person to deny |
+| Test user MFA | Jordan needs an authenticator app, since activation requires MFA |
+
+## Naming conventions
+
+| Item | Pattern | Example |
+| --- | --- | --- |
+| Groups | `<Company>-<Team>` | `Lakeview-Developers` |
+| Access reviews | `<Quarter> <group> review` | `Q4 Lakeview-Developers review` |
+| Justifications | Ticket or task plus reason | `Deploy test VM for ticket 123` |
+
+---
+
 ## How it works
 
 ### 1. Make Jordan eligible, not active
@@ -62,6 +82,15 @@ In PIM > Azure resources > `rg-lakeview-dev`, Jordan is **eligible** for Contrib
 
 ### 2. Set the rules for elevating
 Activation lasts at most **1 hour**, requires **Azure MFA** and a **justification**. Permanent eligible and permanent active assignments are **not allowed**, so every grant expires and gets revisited.
+
+```text
+Role:              Contributor
+Scope:             rg-lakeview-dev
+Assignment:        Eligible, ends in 30 days
+Max activation:    1 hour
+On activation:     Azure MFA + justification
+Permanent:         not allowed (eligible or active)
+```
 
 <img src="screenshots/02-contributor-activation-rules.png" width="850" alt="Contributor role settings: 1 hour, MFA, justification required, no permanent assignments">
 
@@ -113,6 +142,18 @@ The review reached **Result applied**, and Marco was removed from the group with
 
 ---
 
+## Verification checklist
+
+- [x] Jordan is eligible, not active, for Contributor on `rg-lakeview-dev`
+- [x] Activation rules: 1 hour, MFA, justification, no permanent assignments
+- [x] Jordan activated and could write on dev, the same write denied on prod
+- [x] Activation recorded in the PIM resource audit
+- [x] Access review created for `Lakeview-Developers` with auto apply
+- [x] Jordan approved and Marco Mills denied, both with reasons
+- [x] Denied user removed automatically (Result applied)
+
+---
+
 ## Troubleshooting and lessons learned
 
 **"You don't have access" right after activating.** The portal session was created before the role existed, so it still carried Jordan's old permissions. The error itself says *"If access was recently granted, please refresh your credentials."* Signing out and back in fixed it. The audit also shows a second activation attempt that failed because the role was already active.
@@ -124,6 +165,13 @@ The review reached **Result applied**, and Marco was removed from the group with
 - **Auto apply can be slow.** Microsoft says minutes. In this trial tenant, the review sat at *Applying* for several hours before reaching *Result applied*. In production I'd monitor it and enforce a denial by hand if it stalled, so access doesn't stay open.
 
 ---
+
+## Cleanup
+
+1. PIM > Azure resources > `rg-lakeview-dev` > **Assignments** > remove Jordan's eligible assignment (it also expires on its own in 30 days).
+2. Identity Governance > **Access reviews** > delete the review once the results are exported.
+3. Remove the P2 licenses from users in the Microsoft 365 admin center.
+4. **Turn off billing for the P2 trial before day 25**, so it doesn't convert to a paid subscription.
 
 ## What I'd do in production
 
